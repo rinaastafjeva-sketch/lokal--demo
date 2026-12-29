@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админ-панель — Локали</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-brand">Локали</div>
+      <button class="admin-tab active" data-panel="stats">Статистика</button>
+      <button class="admin-tab" data-panel="places">Заведения</button>
+      <button class="admin-tab" data-panel="collections">Подборки</button>
+      <button class="admin-tab" data-panel="reviews">Отзывы</button>
+      <a href="index.html" class="admin-back">← На главную</a>
+    </aside>
+
+    <main class="admin-main">
+      <section class="admin-panel active" id="panel-stats">
+        <h1>Статистика</h1>
+        <div class="stats-grid" id="statsGrid"></div>
+        <div class="admin-card">
+          <h3>Последняя активность</h3>
+          <div id="activityList"></div>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="panel-places">
+        <h1>Модерация заведений</h1>
+        <div class="admin-card">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Название</th><th>Категория</th><th>Адрес</th><th>Статус</th><th>Действия</th></tr>
+            </thead>
+            <tbody id="placesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="panel-collections">
+        <h1>Подборки</h1>
+        <div class="admin-card">
+          <form class="admin-form" id="addCollectionForm">
+            <input type="text" name="title" placeholder="Название подборки" required>
+            <input type="text" name="description" placeholder="Краткое описание">
+            <button type="submit" class="btn-sm">Добавить</button>
+          </form>
+          <div id="collectionsList"></div>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="panel-reviews">
+        <h1>Отзывы</h1>
+        <div class="admin-card" id="reviewsAdminList"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
